@@ -1,0 +1,48 @@
+{{- /*
+  Renders LaTeX to HTML + MathML at BUILD time using Hugo's embedded KaTeX.
+  No JavaScript reaches the browser; equations are typeset before the page ships.
+
+  MACROS
+  Defined once here, available in every expression on the site. They go through
+  KaTeX's own `macros` option rather than being prepended to the source, so the
+  MathML annotation stays clean — copying an equation gives you the equation,
+  not twelve lines of boilerplate.
+
+  Note the doubled backslashes: Go template strings need `\\ket` to mean `\ket`.
+  To add a macro, add a line. Nothing else changes.
+*/ -}}
+
+{{- $macros := dict
+  "\\ket"     "\\left|#1\\right\\rangle"
+  "\\bra"     "\\left\\langle#1\\right|"
+  "\\braket"  "\\left\\langle#1\\middle|#2\\right\\rangle"
+  "\\ketbra"  "\\left|#1\\right\\rangle\\!\\left\\langle#2\\right|"
+  "\\expect"  "\\left\\langle#1\\right\\rangle"
+  "\\tr"      "\\operatorname{Tr}"
+  "\\id"      "\\mathbb{1}"
+  "\\C"       "\\mathbb{C}"
+  "\\R"       "\\mathbb{R}"
+  "\\Hil"     "\\mathcal{H}"
+  "\\norm"    "\\left\\lVert#1\\right\\rVert"
+  "\\abs"     "\\left\\lvert#1\\right\\rvert"
+-}}
+
+{{- $display := eq .Type "block" -}}
+{{- $opts := dict
+      "output"       "htmlAndMathml"
+      "displayMode"  $display
+      "macros"       $macros
+      "throwOnError" false
+-}}
+
+{{- with try (transform.ToMath .Inner $opts) -}}
+  {{- with .Err -}}
+    {{- warnf "Math failed at %s — %s" $.Position . -}}
+    {{- if $display -}}<pre class="math-error">{{ $.Inner }}</pre>
+    {{- else -}}<code class="math-error">{{ $.Inner }}</code>{{- end -}}
+  {{- else -}}
+    {{- $.Page.Store.Set "hasMath" true -}}
+    {{- if $display -}}<div class="mathblock">{{ .Value }}</div>
+    {{- else -}}{{ .Value }}{{- end -}}
+  {{- end -}}
+{{- end -}}

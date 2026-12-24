@@ -1,0 +1,46 @@
+{{ define "main" }}
+<div class="prose">
+  <header class="pagehead">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="standfirst">{{ . }}</div>{{ end }}
+  </header>
+
+  <ul class="episodes">
+    {{ range $ep := sort hugo.Data.podcasts "date" "desc" }}
+
+      {{/* Pull the YouTube video id out of the URL so the cover image is
+           automatic. An explicit `cover:` field overrides it. */}}
+      {{ $id := "" }}
+      {{ with $ep.url }}
+        {{ $u := urls.Parse . }}
+        {{ if strings.Contains $u.Host "youtu.be" }}
+          {{ $id = strings.TrimPrefix "/" $u.Path }}
+        {{ else if strings.Contains $u.Host "youtube.com" }}
+          {{ $id = $u.Query.Get "v" }}
+        {{ end }}
+      {{ end }}
+      {{ $cover := $ep.cover }}
+      {{ if and (not $cover) $id }}
+        {{ $cover = printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id }}
+      {{ end }}
+
+      <li class="episode">
+        {{ with $cover }}
+          {{ if $ep.url }}<a class="ep-cover" href="{{ $ep.url }}" rel="noopener" target="_blank" aria-hidden="true" tabindex="-1">{{ else }}<span class="ep-cover">{{ end }}
+            <img src="{{ . }}" alt="" loading="lazy" decoding="async" width="480" height="360">
+          {{ if $ep.url }}</a>{{ else }}</span>{{ end }}
+        {{ end }}
+        <div class="ep-body">
+          <h2 class="ep-title">{{ if $ep.url }}<a href="{{ $ep.url }}" rel="noopener" target="_blank">{{ $ep.title }}</a>{{ else }}{{ $ep.title }}{{ end }}</h2>
+          <p class="ep-meta">
+            {{ with $ep.tag }}<span class="ep-tag">#{{ . }}</span>{{ end }}
+            <span>{{ dateFormat "2 January 2006" $ep.date }}</span>
+            {{ with $ep.duration }}<span>{{ . }}</span>{{ end }}
+          </p>
+          <div class="ep-note">{{ $ep.note | markdownify }}</div>
+        </div>
+      </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

@@ -1,0 +1,29 @@
+# Add a film: five lines, no new page.
+# Optional `essay:` key links the title to a full write-up.
+- title: "Stalker"
+  director: "Tarkovsky"
+  year: 1979
+  seen: "2026-03"
+  rating: 5
+  note: "The Zone as a projection screen. Nothing happens, twice."
+
+- title: "Arrival"
+  director: "Villeneuve"
+  year: 2016
+  seen: "2025-11"
+  rating: 4
+  note: "Gets Sapir-Whorf wrong and it does not matter."
+
+- title: "The Man from Earth"
+  director: "Schenkman"
+  year: 2007
+  seen: "2025-08"
+  rating: 4
+  note: "One room, one premise, and it holds for ninety minutes."
+
+- title: "Solaris"
+  director: "Tarkovsky"
+  year: 1972
+  seen: "2025-04"
+  rating: 4
+  note: "Slower than Stalker and less sure of itself. The ending earns it."

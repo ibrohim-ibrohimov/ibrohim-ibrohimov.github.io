@@ -1,0 +1,12 @@
+# Shown on the home page. Keep it to three or four.
+- title: "Quantum Computation and Quantum Information"
+  author: "Nielsen & Chuang"
+  progress: "ch. 8"
+
+- title: "The Feynman Lectures on Physics, Vol. III"
+  author: "Feynman"
+  progress: "ch. 4"
+
+- title: "Protocols for Authentication and Key Establishment"
+  author: "Boyd, Mathuria & Stebila"
+  progress: "just started"

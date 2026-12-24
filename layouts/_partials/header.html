@@ -1,0 +1,12 @@
+<a class="skip" href="#content">Skip to content</a>
+<header class="sitehead">
+  <div class="headbar">
+    <a class="brand" href="{{ "/" | relURL }}" aria-label="Home">{{ site.Title }}</a>
+    <nav class="mainnav" aria-label="Main">
+      {{ $cur := . }}
+      {{ range site.Menus.main }}
+        <a href="{{ .URL }}"{{ if $cur.IsMenuCurrent "main" . }} aria-current="page"{{ else if $cur.HasMenuCurrent "main" . }} aria-current="true"{{ end }}>{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

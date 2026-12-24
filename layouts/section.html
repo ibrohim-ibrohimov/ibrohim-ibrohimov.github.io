@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="prose">
+  <header class="pagehead">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="standfirst">{{ . }}</div>{{ end }}
+  </header>
+
+  <ul class="cards">
+    {{ range .Pages.ByDate.Reverse }}
+    <li class="card">
+      <p class="kicker">{{ .Section | humanize | singularize }}</p>
+      <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      {{ with .Params.subtitle }}<p class="card-sub">{{ . }}</p>{{ end }}
+      <p class="card-meta">{{ partial "date.html" . }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

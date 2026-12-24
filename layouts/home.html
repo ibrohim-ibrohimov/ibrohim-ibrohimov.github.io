@@ -1,0 +1,52 @@
+{{ define "main" }}
+<div id="bloch" class="bloch">
+  <div class="bloch-readout">
+    <p class="bloch-ket"></p>
+    <div class="bloch-figures">
+      <p class="bloch-angles"></p>
+      <p class="bloch-probs"></p>
+    </div>
+  </div>
+
+  <div class="bloch-stage">
+    <div class="bloch-canvas-wrap">
+      <canvas class="bloch-canvas" role="img"
+              aria-label="Interactive Bloch sphere showing the current qubit state"></canvas>
+      <p class="bloch-hint">Drag to rotate · scroll to zoom · arrow keys when focused</p>
+    </div>
+
+    <div class="bloch-controls">
+      <div class="bloch-group">
+        <p class="bloch-legend">Gates</p>
+        <div class="bloch-gates">
+          <button type="button" data-gate="X" title="Pauli-X — bit flip">X</button>
+          <button type="button" data-gate="Y" title="Pauli-Y">Y</button>
+          <button type="button" data-gate="Z" title="Pauli-Z — phase flip">Z</button>
+          <button type="button" data-gate="H" title="Hadamard">H</button>
+          <button type="button" data-gate="S" title="Phase, quarter turn">S</button>
+          <button type="button" data-gate="T" title="pi/8 gate">T</button>
+        </div>
+      </div>
+
+      <div class="bloch-group">
+        <p class="bloch-legend">Angles</p>
+        <label class="bloch-slider" for="bloch-theta">
+          <span class="sl-name">Polar <i>&theta;</i></span>
+          <input type="range" id="bloch-theta" min="0" max="1" step="0.005" value="0">
+          <output id="bloch-theta-out">0.00&pi;</output>
+        </label>
+        <label class="bloch-slider" for="bloch-phi">
+          <span class="sl-name">Phase <i>&phi;</i></span>
+          <input type="range" id="bloch-phi" min="0" max="2" step="0.005" value="0">
+          <output id="bloch-phi-out">0.00&pi;</output>
+        </label>
+      </div>
+
+      <button type="button" class="bloch-reset" data-reset>Reset to |0&#10217;</button>
+    </div>
+  </div>
+</div>
+{{ with resources.Get "js/bloch.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{ end }}
+{{ end }}

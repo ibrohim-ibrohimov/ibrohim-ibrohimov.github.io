@@ -1,0 +1,30 @@
+{{ define "main" }}
+<div class="prose">
+  <header class="pagehead">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="sectionintro">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ $films := sort hugo.Data.films "seen" "desc" }}
+  <div class="tablewrap">
+    <table class="films">
+      <thead>
+        <tr><th scope="col">Title</th><th scope="col">Director</th><th scope="col">Year</th><th scope="col">Rating</th><th scope="col">Note</th></tr>
+      </thead>
+      <tbody>
+        {{ range $films }}
+        <tr>
+          <th scope="row">{{ if .essay }}<a href="{{ .essay }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</th>
+          <td class="director">{{ .director }}</td>
+          <td class="num">{{ .year }}</td>
+          <td class="rating" aria-label="{{ .rating }} out of 5">{{ range seq .rating }}★{{ end }}{{ range seq (sub 5 .rating) }}<span class="dim">☆</span>{{ end }}</td>
+          <td class="note">{{ .note }}</td>
+        </tr>
+        {{ end }}
+      </tbody>
+    </table>
+  </div>
+
+  <p class="aside">{{ len $films }} films. Rows live in <code>data/films.yaml</code>; adding one is two lines.</p>
+</div>
+{{ end }}

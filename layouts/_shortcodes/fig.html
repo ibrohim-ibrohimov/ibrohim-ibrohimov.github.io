@@ -1,0 +1,7 @@
+{{- $src := .Get "src" -}}
+{{- $alt := .Get "alt" | default "" -}}
+{{- $cap := .Get "caption" -}}
+<figure>
+  <img src="{{ $src }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- with $cap }}<figcaption>{{ . | markdownify }}</figcaption>{{ end -}}
+</figure>

@@ -1,0 +1,9 @@
+<footer class="sitefoot">
+  <div class="footinner">
+    <p class="footbrand">{{ site.Title }}</p>
+    <nav class="social" aria-label="Elsewhere">
+      {{ range site.Params.social }}<a href="{{ .url }}" rel="me noopener" target="_blank">{{ .name }}</a>{{ end }}
+      <a href="{{ "index.xml" | relURL }}">RSS</a>
+    </nav>
+  </div>
+</footer>

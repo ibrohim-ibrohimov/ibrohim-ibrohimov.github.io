@@ -1,0 +1,4 @@
+{{- $kind := .Get "kind" -}}
+<li>{{ with .Get "url" }}<a href="{{ . }}" target="_blank" rel="noopener">{{ $.Get "title" }}</a>{{ else }}<strong>{{ .Get "title" }}</strong>{{ end }}{{ with .Get "by" }} <span class="by">{{ . }}</span>{{ end }}{{ with $kind }}<span class="kind">{{ . }}</span>{{ end }}
+{{- with .Inner }}<span class="why">{{ . | markdownify }}</span>{{ end -}}
+</li>

@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="prose">
+  <header class="pagehead">
+    <h1>Not found</h1>
+    <p class="standfirst">That page doesn&rsquo;t exist, or it moved.</p>
+  </header>
+
+  <ul class="cards">
+    {{ range site.Menus.main }}
+    <li class="card">
+      <h2 class="card-title"><a href="{{ .URL }}">{{ .Name }}</a></h2>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

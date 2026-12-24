@@ -1,4 +1,7 @@
 ---
+format: "book"
+aliases:
+  - /books/why-nations-fail/
 title: "Why Nations Fail"
 author: "Daron Acemoglu & James Robinson"
 year: 2012

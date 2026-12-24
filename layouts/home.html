@@ -46,7 +46,5 @@
     </div>
   </div>
 </div>
-{{ with resources.Get "js/bloch.js" | minify | fingerprint }}
-<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-{{ end }}
+<script src="{{ "js/bloch.js" | relURL }}" defer></script>
 {{ end }}

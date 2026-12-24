@@ -1,0 +1,270 @@
+# Media Library — podcasts, documentaries and explainers. Newest first. Paste the YouTube URL and the cover image is pulled from the
+# video ID automatically — no need to save a thumbnail yourself.
+#
+#   title    the episode, documentary or explainer
+#   tag      short label, rendered as a hashtag (no # needed here)
+#   url      YouTube link (or any link)
+#   date     YYYY-MM-DD, controls the ordering
+#   duration optional
+#   cover    optional — only needed for non-YouTube links
+#   note     your summary or thoughts
+
+- title: "The Last Generation of Mathematicians"
+  tag: "Theories of Everything with Curt Jaimungal"
+  url: "https://youtu.be/6uIJdXmB4vE?si=XFmQJTXE5PIaETHO"
+  date: "2026-08-10"
+  duration: "1h 28m"
+  
+- title: "Pul haqida sizga oʻrgatilgan hammasi xato..."
+  tag: "asoschilar"
+  url: "https://youtu.be/AMRKYHTCPNo?si=AjLKrmIQAUiwUsoH"
+  date: "2026-11-29"
+  duration: "2h 16m"
+  
+- title: "$7B Quantum Founder: Should Capitalism Decide Who Gets This Technology? Quantum Machines by 2030"
+  tag: "sachinandadam"
+  url: "https://youtu.be/55WmFJ_sTcY?si=dnIeCjyhZQ4tGKoe"
+  date: "2026-07-17"
+  duration: "49m"
+  
+- title: "There's never been a better time to go into math"
+  tag: "3blue1brown"
+  url: "https://youtu.be/LKrwhjOI8Nc?si=-c3vFz3IHOT7Tq6n"
+  date: "2026-10-16"
+  duration: "40m"
+  
+- title: "The complete FUN TO IMAGINE with Richard Feynman"
+  tag: "bbc"
+  url: "https://youtu.be/P1ww1IXRfTA?si=j2B_RxAcmeCYLFLj"
+  date: "2018-11-01"
+  duration: "1h 06m"
+  
+- title: "Behzod Hoshimov - Nega O’zbekiston kambag’alligi, Shekspir va Jesus haqida Podcast"
+  tag: "NQE"
+  url: "https://youtu.be/jastwMguQC8?si=hTmhaUmW1aQ0BnPJ"
+  date: "2021-10-15"
+  duration: "1h 20m"
+  note: "have watched more than 10 times"
+  
+- title: "Jadidlar. Hujjatli film."
+  tag: "ular"
+  url: "https://youtu.be/1ZCZRLwbiaY?si=T-AW-ntR8LHZYjBC"
+  date: "2022-07-18"
+  duration: "51m"
+  
+- title: "SARVAR KARIMOV | Yana kino haqida."
+  tag: "NQE"
+  url: "https://youtu.be/sRspzb51qV8?si=_dRKWQvim-v7TJuY"
+  date: "2022-08-10"
+  duration: "1h 20m"
+
+- title: "“Dok-1 Maks” oqibatida vafot etgan bolalar: sabablar va oqibatlar haqida"
+  tag: "xushnudbekxudoyberdiyev"
+  url: "https://youtu.be/3Ko2__ZZiuk?si=5gocfIjvoKAZ-qzz"
+  date: "2022-12-30"
+  duration: "1h 23m"
+  
+- title: "O’ZBEKLAR ALDANGAN PROPAGANDA"
+  tag: "NQE"
+  url: "https://youtu.be/i95Tnnh15CQ?si=JoUCRFTyH4Druz1k"
+  date: "2023-01-08"
+  duration: "1h 32m"
+  
+- title: "How an “Ordinary” Man Won the Nobel Prize in Physics"
+  tag: "newthink"
+  url: "https://youtu.be/yRcOEnIOzII?si=bxBQZ9jHUu3JJDtA"
+  date: "2023-01-26"
+  duration: "16m"
+    
+- title: "YOSHLAR NIMA XOHLAYDI? Maxsus son (18+)"
+  tag: "ular"
+  url: "https://youtu.be/gHYwoE62KNA?si=Q8X5VeXZ5XFZ-Sp1"
+  date: "2023-02-13"
+  duration: "54m"
+
+- title: "Teacher Azam - “самоцензура”, ijodiy va o'qituvchilik faoliyati, kino va poxer.tv haqida"
+  tag: "ular"
+  url: "https://youtu.be/HY3CcbPYm_o?si=A_rXxqqrK-70Bebb"
+  date: "2023-03-10"
+  duration: "1h 10m"
+  
+- title: "URIKGULI | UY ISHLARI TAQSIMLANISHI | GENDER TENGLIK"
+  tag: "NQE"
+  url: "https://youtu.be/Qe0f9I4PZYE?si=25Cx6ED6ksf_m45i"
+  date: "2023-04-10"
+  duration: "1h 7m"
+ 
+- title: "Suv tanqisligi. Yechim bormi?"
+  tag: "uzbekonomics"
+  url: "https://youtu.be/49dQAVfTZhw?si=FcBrlqDJAj22SIWX"
+  date: "2023-07-25"
+  duration: "1h 28m"
+  
+- title: "300 000$ Itdek ishlashimga arziydimi? “Masjid yoki Kasalxona qurmaysanmi?” —deyishadi"
+  tag: "uzbekonomics"
+  url: "https://youtu.be/dCeJ3uOzggg?si=zeQ4IRKi31tT6Tv5"
+  date: "2023-08-20"
+  duration: "2h 19m"
+  
+- title: "Iqtisodiyot yoki ta’lim: qay biri muhim?"
+  tag: "kunuz"
+  url: "https://youtu.be/IrZI8234n8Y?si=bha5umXce4GZhpWG"
+  date: "2023-11-26"
+  duration: "34m"
+  
+- title: "Texnoplov, Kunduziy va Teacher Azam konservalashmoqda!"
+  tag: "NQE"
+  url: "https://youtu.be/fe5psWJ64RM?si=H2OQuY5mLiSPW_V5"
+  date: "2024-05-04"
+  duration: "1h 32m"
+  
+- title: "Hammani xatosi bor... I Murod Nazarov"
+  tag: "kalibr"
+  url: "https://youtu.be/0uZM9AMHbqE?si=9XFnyhWvt-z25rKu"
+  date: "2024-05-26"
+  duration: "1h 16m"
+  
+- title: "Oxirgi o'zbek kino davri | Adiz Rajabov"
+  tag: "NQE"
+  url: "https://youtu.be/MuVYNQBN3Bc?si=4lT1iRnn4lu8qDGt"
+  date: "2024-06-25"
+  duration: "1h 43m"
+  
+- title: "QAYSI VAZIRLIKLARNI YOPISH KERAK?"
+  tag: "lolazor"
+  url: "https://youtu.be/iQxa_IPiyro?si=ya9B5vMrXYEEcvMr"
+  date: "2024-07-14"
+  duration: "1h 22m"
+  
+- title: "Yangi O'zbekiston universiteti va matematika | Bahodir Ahmedov"
+  tag: "sigmapodcast"
+  url: "https://youtu.be/htGLrQCokhQ?si=JULvWY4aNQS1ubRB"
+  date: "2024-07-16"
+  duration: "1h 52m"
+  
+- title: "PREZIDENT BILAN SUHBAT / PROPAGANDA/ IQTISODIY ERKINLIK"
+  tag: "102tv"
+  url: "https://youtu.be/TXT2b680Fkw?si=6BTThIDpieRpuFM1"
+  date: "2024-07-17"
+  duration: "1h 22m"
+  
+- title: "“O‘zbekiston iqtisodiy ilm-fan xaritasida deyarli mavjud emas” — Behzod Hoshimov"
+  tag: "gazetauz"
+  url: "https://youtu.be/Kx4F1QDioCA?si=CTybzc0UYMx4i6gD"
+  date: "2024-08-02"
+  duration: "1h 43m"
+  
+- title: "Parlament uchun trening, Katta qarzlarni xavflari, Yaqin Sharqdagi voqealar - Behzod Hoshimov"
+  tag: "fikryetakchilari"
+  url: "https://youtu.be/EWH5F5RCzxc?si=g6rXjJMSXm7gl0Hw"
+  date: "2024-08-09"
+  duration: "2h 20m"
+  
+- title: "50 yilda 300 yillik o'zgarish, AI o'zbek tilini bilmaydi, Qilmaganimga Afsuslanaman! | Laziz Adhamov"
+  tag: "mfaktor"
+  url: "https://youtu.be/RWLbSo45FOc?si=rjHCntxjgLTzJvW2"
+  date: "2024-08-17"
+  duration: "56m"
+  
+- title: "Islom oltin davri, Amir Temur va yana Rim | Eldar Asanov"
+  tag: "NQE"
+  url: "https://youtu.be/odf10g-6TqE?si=Y8iZ7PwLFSE1_aXt"
+  date: "2024-10-08"
+  duration: "2h 23m"
+  
+- title: "O’ZGACHA QADRIYATLI ZUMERLAR BILAN SUHBAT"
+  tag: "ular"
+  url: "https://youtu.be/Oy9xzBb-Jdo?si=WqJGHL8kCvmcOpnF"
+  date: "2024-11-04"
+  duration: "51m"
+  
+- title: "Муваффақиятли одам бу-Пули бор одам!"
+  tag: "kalibr"
+  url: "https://youtu.be/oFRxWVxZesA?si=FqphUpltytA0O-nK"
+  date: "2024-12-06"
+  duration: "1h 43m"
+  
+- title: "Akademik Fatxulla Abdullayev bilan intervyu"
+  tag: "newuu"
+  url: "https://youtu.be/Rz3-FMuWhf4?si=cY8XDlDDfpdaMXls"
+  date: "2024-12-20"
+  duration: "13m"
+  
+- title: "NQE INTERVYU: Behzod Hoshimov bilan. Endi AZAM 70%ga kamroq"
+  tag: "NQE"
+  url: "https://youtu.be/U36LaHm8zKg?si=MLjtWAU3Vn79Rs1b"
+  date: "2025-01-10"
+  duration: "1h 35m"
+  
+- title: "Тадбиркор хам оддий халқ! | Лазиз Адхамов"
+  tag: "kapital"
+  url: "https://youtu.be/NYm-V6uiLb8?si=vxkISL5GmbWaaWE6"
+  date: "2025-01-24"
+  duration: "1h 39m"
+  
+- title: "Saratonni davolasa bo’ladimi? Yahyo Ziyoyev"
+  tag: "nmagap"
+  url: "https://youtu.be/WG-vQ1nj2nw?si=zoF0Hhm4L5yG8cQW"
+  date: "2025-01-28"
+  duration: "2h 03m"
+  
+- title: "Inson hech narsani bilmaydi! Bobomurod Ahmedov"
+  tag: "nmagap"
+  url: "https://youtu.be/__kn0Ja_oN4?si=9LgE3pRgktnCcTGN"
+  date: "2025-02-01"
+  duration: "3h 55m"
+  
+- title: "Inson hayoti qancha turadi?"
+  tag: "uzbekonomics"
+  url: "https://youtu.be/gETpVM47bbQ?si=pLruVojBF1iin4nh"
+  date: "2026-02-05"
+  duration: "1h 10m"
+  
+- title: "Bu 1 ta qadam bilan muvaffaqiyatga erishasiz | Zafar Hoshimov"
+  tag: "NQE"
+  url: "https://youtu.be/ZoyToi2MqtY?si=bIGi70-753zDb3uI"
+  date: "2026-02-28"
+  duration: "1h 33m"
+  
+- title: "Behzod Hoshimov: Biz qayerda xato qilyapmiz?"
+  tag: "gashtak"
+  url: "https://youtu.be/QORbytC_h94?si=5HppO-piDrNXa1dwI"
+  date: "2026-03-11"
+  duration: "1h 41m"
+  
+- title: "50 yoshida ham studentlikni tanlaydigan odam bilan suhbat"
+  tag: "asoschilar"
+  url: "https://youtu.be/g97I8Fvdkmc?si=HcudBuNVvCA9ADeV"
+  date: "2026-06-24"
+  duration: "2h 00m"
+  
+- title: "kun.uz bizni yomon ko’rsatib qo’ydi — Azizbek Gapparov"
+  tag: "ular"
+  url: "https://youtu.be/fU6krUYrVj4?si=UD3pKBd0WtxnW9di"
+  date: "2026-08-14"
+  duration: "1h 43m"
+  
+- title: "ZAFAR HOSHIMOV: FARZAND TARBIYASI, “KORZINKA” VA CHEKLARDAGI MUAMMOLAR"
+  tag: "lolazor"
+  url: "https://youtu.be/FMVy4a_HXWo?si=gqeQI1vdXhuqxzcD"
+  date: "2026-08-16"
+  duration: "3h 12m"
+  
+- title: "Nega aqlli odamlar kambag‘al bo‘lib qoladi?"
+  tag: "humoyunsabirov"
+  url: "https://youtu.be/3B2APeNWPfc?si=2wsFouWbi37ZbGz2"
+  date: "2026-09-06"
+  duration: "2h 27m"
+  
+- title: "“What Follow Your Dreams” Misses | Harvey Mudd Commencement Speech 2024"
+  tag: "3blue1brown"
+  url: "https://youtu.be/W3I3kAg2J7w?si=MitiQJ8PXtnz1Dce"
+  date: "2024-05-18"
+  duration: "15m"
+
+- title: "The Standard Model of Particle Physics: A Triumph of Science"
+  tag: "quantamagazine"
+  url: "https://youtu.be/Unl1jXFnzgo?si=Vls58TEzObs6smd2"
+  date: "2021-07-16"
+  duration: "16m"
+

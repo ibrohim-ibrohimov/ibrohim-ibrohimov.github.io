@@ -6,7 +6,7 @@
   </header>
 
   <ul class="episodes">
-    {{ range $ep := sort hugo.Data.podcasts "date" "desc" }}
+    {{ range $ep := sort (index hugo.Data "media-library") "date" "desc" }}
 
       {{/* Pull the YouTube video id out of the URL so the cover image is
            automatic. An explicit `cover:` field overrides it. */}}

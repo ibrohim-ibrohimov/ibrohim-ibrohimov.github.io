@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="prose">
+  <header class="pagehead">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="standfirst">{{ . }}</div>{{ end }}
+  </header>
+
+  {{/* Entries live in data/readings.yaml and appear in the order written there. */}}
+  <ul class="readlist">
+    {{ range hugo.Data.readings }}
+    <li class="reading">
+      <h2 class="ep-title">{{ if .url }}<a href="{{ .url }}" rel="noopener" target="_blank">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h2>
+      {{ if or .kind .author .year }}
+      <p class="ep-meta">
+        {{ with .kind }}<span class="ep-tag">#{{ . }}</span>{{ end }}
+        {{ with .author }}<span>{{ . }}</span>{{ end }}
+        {{ with .year }}<span>{{ . }}</span>{{ end }}
+      </p>
+      {{ end }}
+      {{ with .note }}<div class="ep-note">{{ . | markdownify }}</div>{{ end }}
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

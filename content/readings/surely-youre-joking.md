@@ -1,4 +1,7 @@
 ---
+format: "book"
+aliases:
+  - /books/surely-youre-joking/
 title: "Surely You're Joking, Mr. Feynman!"
 author: "Richard Feynman"
 slug: "surely-youre-joking"

@@ -213,7 +213,7 @@
     var axisC = css("--bloch-axis", "#8b94a3");
     var axisBack = css("--bloch-axis-back", "#d8dde4");
     var textC = css("--bloch-text", "#3d4450");
-    var vecC = css("--bloch-vector", "#0b5cd5");
+    var vecC = css("--bloch-vector", "#1e3a8a");
 
     // sphere body
     ctx.beginPath();

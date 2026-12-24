@@ -1,6 +1,5 @@
 ---
-title: "Writings"
+
 ---
 
-Longer pieces, mostly on quantum information and mathematics, occasionally on
-whatever else I cannot stop thinking about.
+pieces of writing on quantum information or whatever else I am curious about

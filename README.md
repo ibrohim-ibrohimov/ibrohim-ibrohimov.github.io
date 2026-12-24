@@ -62,8 +62,6 @@ records, so mail on the domain is unaffected.
 ```bash
 just preview                       # localhost:1313, drafts visible, live reload
 just writing why-hilbert-spaces    # new piece
-just book preskill-notes           # new book note
-just path quantum-information      # new study path
 just publish "add essay on cloning"
 ```
 
@@ -98,17 +96,16 @@ Display equations sit in a horizontally scrollable container, so a wide
 
 ## Adding things
 
-**A podcast episode** — one block in `data/podcasts.yaml`. Episodes group under
-their `show:` automatically, newest first.
+**A media item** (podcast episode, documentary or explainer) — one block in
+`data/media-library.yaml`. Items are listed newest first.
 
 **A film** — two lines in `data/films.yaml`. No page, no front matter. If you
 later write properly about one, add `essay: /your-essay-slug` to its entry and
 the title becomes a link.
 
-**A book** — `just book <slug>`, then set `status:` to `reading`, `finished` or
-`abandoned`. The books index groups by status automatically.
-
-**A study path** — `just path <slug>`. Use the `path`/`step` shortcodes; the
+**A reading** (book, article, paper, essay) — one block in `data/readings.yaml`
+with a title, optional author/kind/year/url, and your note. Listed in the order
+written. Use the `path`/`step` shortcodes; the
 numbering is generated, so inserting a step in the middle renumbers everything.
 
 **Currently reading** on the home page — `data/reading.yaml`.
@@ -123,7 +120,7 @@ into a captioned figure.
 
 ```
 content/          your writing, one Markdown file per page
-data/             films.yaml, reading.yaml — rows, not pages
+data/             films.yaml, readings.yaml, reading.yaml — rows, not pages
 layouts/          templates; _markup/render-passthrough.html holds the macros
 assets/css/       main.css — all styling, tokens at the top
 static/fonts/     Literata (variable, self-hosted)

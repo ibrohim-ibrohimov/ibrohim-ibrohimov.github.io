@@ -1,5 +1,6 @@
-# Anchored to the project root with a leading slash.
-# Without it, "resources/" would also ignore content/resources/.
+# Leading slash anchors these to the project root.
+# Without it, "public/" or "resources/" would also match content/public/,
+# content/resources/ and so on — silently excluding real content from git.
 /public/
 /resources/
 /.hugo_build.lock

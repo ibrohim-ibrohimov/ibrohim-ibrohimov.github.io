@@ -6,24 +6,20 @@ enableRobotsTXT: true
 enableEmoji: false
 summaryLength: 30
 
-# Flat URLs: /why-a-quantum-state-cannot-be-copied, not /essays/2026/09/...
-# Section index pages still live at /writings, /books, /resources, /podcasts, /films.
 permalinks:
   writings: "/:slug/"
-  books: "/books/:slug/"
-  resources: "/resources/:slug/"
 
 params:
-  description: "Essays, reading notes and resource lists on quantum information, mathematics and whatever else holds my attention."
+  description: "Writings, readings and any form of content on quantum information, mathematics and whatever else holds my attention."
   author: "Ibrohim Ibrohimov"
   # Shown in the footer. Comment out any you don't want.
   social:
-    - name: "X"
-      url: "https://x.com/StateVectorOrg"
+    - name: "Twitter"
+      url: "https://twitter.com/StateVectorOrg"
     - name: "Bluesky"
       url: "https://bsky.app/profile/ibrohim-ibrohimov"
     - name: "Telegram"
-      url: "https://t.me/statevectororg"
+      url: "https://t.me/StateVectorOrg"
     - name: "GitHub"
       url: "https://github.com/ibrohim-ibrohimov"
     - name: "Email"
@@ -34,14 +30,11 @@ menu:
     - name: "Writings"
       pageRef: "/writings"
       weight: 10
-    - name: "Books"
-      pageRef: "/books"
+    - name: "Readings"
+      pageRef: "/readings"
       weight: 20
-    - name: "Resources"
-      pageRef: "/resources"
-      weight: 30
-    - name: "Podcasts"
-      pageRef: "/podcasts"
+    - name: "Media Library"
+      pageRef: "/media-library"
       weight: 40
     - name: "Films"
       pageRef: "/films"

@@ -1,4 +1,7 @@
 ---
+format: "book"
+aliases:
+  - /books/quantum-computation-and-quantum-information/
 title: "Quantum Computation and Quantum Information"
 author: "Michael Nielsen & Isaac Chuang"
 year: 2010

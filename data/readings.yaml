@@ -1,0 +1,48 @@
+# Readings — favourite books, articles, papers, essays. Listed in the order
+# written here, so put whatever you want on top first.
+#
+#   title    the book, article or piece
+#   author   optional
+#   kind     optional short label, e.g. book, article, paper, essay (rendered as a hashtag)
+#   year     optional
+#   url      optional link — makes the title clickable
+#   note     your thoughts (Markdown and maths work)
+
+- title: "Six easy pieces"
+  author: "Richard Feynman"
+  kind: "book"
+  year: 1994
+  
+- title: "Quantum Computation and Quantum Information"
+  author: "Michael Nielsen & Isaac Chuang"
+  kind: "textbook"
+  year: 2010
+  note: "The Bible of quantum information"
+  
+- title: "Introduction to Classical and Quantum Computing"
+  author: "Thomas G. Wong"
+  kind: "textbook"
+  year: 2022
+  
+- title: "Taming the Mammoth: Why You Should Stop Caring What Other People Think"
+  author: "Tim Urban"
+  kind: "article"
+  year: 2014
+  url: "https://waitbutwhy.com/2014/06/taming-mammoth-let-peoples-opinions-run-life.html"
+
+- title: "Grit: The Power of Passion and Perseverance"
+  author: "Angela Duckworth"
+  kind: "book"
+  year: 2016
+  
+- title: "Why Nations Fail"
+  author: "Daron Acemoglu & James Robinson"
+  kind: "book"
+  year: 2012
+  note: "Authors won the Nobel prize for it in 2024"
+  
+- title: "Guns, Germs, and Steel: The Fates of Human Societies"
+  author: "Jared Diamond"
+  kind: "book"
+  year: 1997
+

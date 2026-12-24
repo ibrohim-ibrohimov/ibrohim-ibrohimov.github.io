@@ -1,5 +1,7 @@
-public/
-resources/
-.hugo_build.lock
+# Anchored to the project root with a leading slash.
+# Without it, "resources/" would also ignore content/resources/.
+/public/
+/resources/
+/.hugo_build.lock
 .DS_Store
 node_modules/

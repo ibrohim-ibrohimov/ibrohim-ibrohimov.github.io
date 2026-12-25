@@ -1,156 +1,137 @@
 # statevector.org
 
-Personal site: essays, reading notes, study paths, films.
-
-Hugo + GitHub Pages. No external requests: fonts, mathematics and the Bloch
-sphere are all served from this repository. Every page except the home page
-ships zero JavaScript; maths is typeset at build time.
+Hugo site, deployed to GitHub Pages on every push to `main`.
+Live at <https://statevector.org>.
 
 ---
 
-## Setup, once
-
-**1. Install Hugo (extended — the plain build cannot typeset maths).**
+## First time on a new machine
 
 ```bash
-# macOS
-brew install hugo
-# Linux
-sudo snap install hugo
-# or grab the _extended_ binary from github.com/gohugoio/hugo/releases
-hugo version     # must say "extended"
+bash setup-git.sh
 ```
 
-Optionally `brew install just` (or `cargo install just`) for the shortcuts below.
+Connects the folder to GitHub without touching your files, and tells you how to
+authenticate. Safe to run twice.
 
-**2. Push this to GitHub**, into your existing `ibrohim-ibrohimov.github.io`
-repository (keep it — GitHub will redirect the old URL automatically).
+You also need Hugo **extended** (the plain build can't typeset the maths):
 
 ```bash
-git init && git add -A && git commit -m "new site"
-git remote add origin git@github.com:ibrohim-ibrohimov/ibrohim-ibrohimov.github.io.git
-git push -u origin main
+curl -sSL -o hugo.deb https://github.com/gohugoio/hugo/releases/download/v0.166.0/hugo_extended_0.166.0_linux-amd64.deb
+sudo dpkg -i hugo.deb
+hugo version        # must say "extended"
 ```
-
-**3. Repo → Settings → Pages → Build and deployment → Source: GitHub Actions.**
-
-**4. Same page, Custom domain: `statevector.org`.** Do this *before* touching
-DNS. Then add these records at Squarespace:
-
-| Type  | Host | Value |
-|-------|------|-------|
-| A     | @    | 185.199.108.153 |
-| A     | @    | 185.199.109.153 |
-| A     | @    | 185.199.110.153 |
-| A     | @    | 185.199.111.153 |
-| AAAA  | @    | 2606:50c0:8000::153 |
-| AAAA  | @    | 2606:50c0:8001::153 |
-| AAAA  | @    | 2606:50c0:8002::153 |
-| AAAA  | @    | 2606:50c0:8003::153 |
-| CNAME | www  | ibrohim-ibrohimov.github.io |
-
-Delete any default apex record Squarespace created. Tick **Enforce HTTPS** once
-the certificate appears (up to 24 hours). These records do not touch your MX
-records, so mail on the domain is unaffected.
-
-**5. Fill in your handles** in `hugo.yaml` under `params.social`.
 
 ---
 
-## Writing
+## Where everything lives
+
+| What | Edit this | Shows up at |
+|---|---|---|
+| Films | `data/films.yaml` | `/films/` |
+| Readings | `data/readings.yaml` | `/readings/` |
+| Media Library | `data/media-library.yaml` | `/media-library/` |
+| Essays | `content/writings/<slug>.md` | `/<slug>/` |
+| A section's intro line | `content/<section>/_index.md` | top of that page |
+| Navigation, social links | `hugo.yaml` | header and footer |
+| Styling | `assets/css/main.css` | everywhere |
+| Bloch sphere | `static/js/bloch.js` | home page |
+
+Three of the four sections are **just a YAML list** — no new file, no command.
+
+---
+
+## Adding a film
+
+Append to `data/films.yaml`:
+
+```yaml
+- title: "Dune: Part Two"
+  director: "Denis Villeneuve"
+  year: 2024
+  seen: "2026-12"
+  note: "Paul's turn lands harder than the first film earned."
+```
+
+`seen` controls the order (newest first), so where you put the block in the file
+doesn't matter. Use `"2026"` if you don't recall the month. `year` takes a range
+for series: `year: 2015-2019`. Leave `note: ""` if you have nothing to add.
+Optional `essay: /some-slug/` makes the title a link.
+
+## Adding a reading
+
+Append to `data/readings.yaml`. These appear **in the order written**, so put
+new ones wherever you want them to sit.
+
+```yaml
+- title: "Quantum Computing Since Democritus"
+  author: "Scott Aaronson"
+  kind: "book"          # rendered as #book
+  year: 2013
+  url: ""               # optional — makes the title clickable
+  note: "Markdown and $maths$ both work here."
+```
+
+## Adding a media-library entry
+
+Append to `data/media-library.yaml`. Paste the YouTube link and the cover image
+is pulled from the video id automatically — no image to download.
+
+## Writing an essay
 
 ```bash
-just preview                       # localhost:1313, drafts visible, live reload
-just writing why-hilbert-spaces    # new piece
-just publish "add essay on cloning"
+just writing measurement-is-not-magic
 ```
 
-Without `just`: `hugo server -D`, `hugo new content writings/name.md`,
-then commit and push. Pushing to `main` deploys automatically; the build takes
-under a minute.
+Creates `content/writings/measurement-is-not-magic.md` with the front matter
+filled in. Delete `draft: true` when it's ready to be seen.
 
-Drafts (`draft: true` in the front matter) stay invisible until you remove the
-line. Leave things half-finished for as long as you like.
+Maths: `\(inline\)` and `\[display\]`. Typeset at build time, so no JavaScript
+reaches the reader. Macros available everywhere: `\ket \bra \braket \ketbra
+\expect \tr \id \C \R \Hil \norm \abs` — add more in
+`layouts/_markup/render-passthrough.html`.
+
+Images: drop in `static/images/`, then `![alt](/images/thing.png "Caption")`.
 
 ---
 
-## Mathematics
+## Publishing
 
-Inline `\(...\)`, display `\[...\]` or `$$...$$`. Rendered at build time, so the
-reader downloads no JavaScript and sees no flash of raw LaTeX.
-
-```markdown
-The state \(\ket{\psi}\) evolves under \(U\), giving
-
-\[ \tr_B \ketbra{\Phi^+}{\Phi^+} = \tfrac{1}{2}\id. \]
+```bash
+hugo server -D        # optional preview at localhost:1313
+just publish "add Dune"
 ```
 
-Macros available everywhere: `\ket \bra \braket \ketbra \expect \tr \id \C \R
-\Hil \norm \abs`. Add more in `layouts/_markup/render-passthrough.html` — one
-line each, no other changes needed.
+Or without `just`:
 
-Display equations sit in a horizontally scrollable container, so a wide
-`align` block will not break the layout on a phone.
+```bash
+git add -A && git commit -m "add Dune" && git push
+```
+
+GitHub Actions rebuilds and deploys in about 40 seconds. Watch it under the
+repo's **Actions** tab. Anything still marked `draft: true` stays invisible.
+
+## If something breaks
+
+Read the terminal — Hugo names the file and line. Usually one of: YAML indented
+with tabs instead of two spaces, a missing quote, or an unclosed shortcode.
+
+```bash
+git status --short          # what have I changed?
+git diff                    # exactly what changed
+git checkout -- path/file   # undo changes to one file
+```
+
+Nothing is ever lost once committed.
 
 ---
 
-## Adding things
+## Notes
 
-**A media item** (podcast episode, documentary or explainer) — one block in
-`data/media-library.yaml`. Items are listed newest first.
-
-**A film** — two lines in `data/films.yaml`. No page, no front matter. If you
-later write properly about one, add `essay: /your-essay-slug` to its entry and
-the title becomes a link.
-
-**A reading** (book, article, paper, essay) — one block in `data/readings.yaml`
-with a title, optional author/kind/year/url, and your note. Listed in the order
-written. Use the `path`/`step` shortcodes; the
-numbering is generated, so inserting a step in the middle renumbers everything.
-
-**Currently reading** on the home page — `data/reading.yaml`.
-
-**An image** — drop it in `static/images/` and reference it as
-`![alt text](/images/thing.png "Caption goes here")`. Supplying a title turns it
-into a captioned figure.
-
----
-
-## Layout of the repository
-
-```
-content/          your writing, one Markdown file per page
-data/             films.yaml, readings.yaml, reading.yaml — rows, not pages
-layouts/          templates; _markup/render-passthrough.html holds the macros
-assets/css/       main.css — all styling, tokens at the top
-static/fonts/     Literata (variable, self-hosted)
-static/katex/     maths stylesheet and fonts (self-hosted)
-archetypes/       templates for new files
-```
-
-## Design tokens
-
-At the top of `assets/css/main.css`. Palette follows Quanta Magazine — white page,
-near-black text, one strong accent — with the accent in blue and an automatic
-dark variant that follows the reader's system setting. Merriweather for text
-(as Quanta uses), Playfair Display for headlines, Inter for navigation.
-Measure is 74 characters, fluid from 16px on a phone to 18px on a desktop.
-Changing `--measure` or any colour is a one-line edit; nothing else references
-raw values.
-
----
-
-## The Bloch sphere on the home page
-
-`static/js/bloch.js` — about 300 lines, no dependencies, no three.js. It draws
-to a 2D canvas using a hand-written orthographic projection, so it loads
-instantly and works on any browser.
-
-Drag to rotate, scroll or pinch to zoom, arrow keys when the canvas has focus.
-The six gate buttons apply the corresponding unitary to the current state and
-recompute θ and φ from the resulting amplitudes; the sliders set them directly.
-
-To change which gates appear, edit the buttons in `layouts/home.html` and add
-the matrix to the `GATES` object in `bloch.js`. Colours come from the
-`--bloch-*` custom properties in `main.css`, so the sphere follows the site's
-light and dark themes automatically.
+- `.gitignore` paths are anchored with a leading `/` on purpose. Without it,
+  `public/` would also match `content/public/` and silently drop real content.
+- `static/js/bloch.js` is served at a fixed URL, so browsers may hold a cached
+  copy for up to 10 minutes after you change it. Hard-reload with Ctrl+Shift+R
+  while testing.
+- GitHub Pages sets `cache-control: max-age=600` on everything and sends no
+  HSTS header. Neither is configurable there.

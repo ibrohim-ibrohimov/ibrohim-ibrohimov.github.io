@@ -78,7 +78,19 @@ if [ -z "$DIRTY" ]; then
 else
   warn "These local files differ from what's published:"
   printf '%s\n' "$DIRTY" | sed 's/^/      /'
-  warn "That's fine — commit them when you're ready (see below)."
+  echo
+  warn "Decide per file: 'git add' keeps YOUR version, 'git checkout --'"
+  warn "takes the PUBLISHED one. If unsure, 'git diff <file>' shows both."
+
+  # Known case: the justfile couldn't be written to this machine remotely,
+  # so the published copy is the newer, corrected one.
+  if ! git diff --quiet -- justfile 2>/dev/null; then
+    echo
+    warn "Your local 'justfile' is the OUTDATED copy (it still points at"
+    warn "content/books and content/resources, folders you renamed)."
+    warn "Take the corrected published version with:"
+    warn "    git checkout -- justfile"
+  fi
 fi
 
 cat <<'EOF'
